@@ -9,7 +9,7 @@ import { listingStatusLabel, listingStatusTone } from '@/lib/labels';
 import { statusActions } from '@/lib/listingStatus';
 
 /**
- * Миний зарууд — засах, төлөв солих (`PATCH /listings/:id/status`), устгах (баталгаажуулна).
+ * Миний зарлалууд — засах, төлөв солих (`PATCH /listings/:id/status`), устгах (баталгаажуулна).
  * 409 үед useListingActions жагсаалтыг дахин татна.
  */
 export function MyListingList({ listings }: { listings: ListingCard[] }) {

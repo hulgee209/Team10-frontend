@@ -22,7 +22,7 @@ const LISTINGS_PER_PAGE = 6;
 
 /**
  * Нийтийн профайл (UC-11/12) — 🔓 `GET /users/:id`, `GET /users/:id/reviews`,
- * эзэмшигчийн идэвхтэй зарууд `GET /listings?ownerId=:id`.
+ * эзэмшигчийн идэвхтэй зарлалууд `GET /listings?ownerId=:id`.
  */
 export default function UserProfilePage() {
   const id = Number(useParams().id);
@@ -75,7 +75,7 @@ export default function UserProfilePage() {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Building2 size={15} className="text-muted" />
-                  {p.activeListings} идэвхтэй зар
+                  {p.activeListings} идэвхтэй зарлал
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CalendarDays size={15} className="text-muted" />
@@ -101,7 +101,7 @@ export default function UserProfilePage() {
 
       <section className="rounded-xl border border-border bg-surface p-6">
         <h2 className="text-lg font-bold text-text">
-          Идэвхтэй зарууд{listings.data ? ` (${listings.data.meta.total})` : ''}
+          Идэвхтэй зарлалууд{listings.data ? ` (${listings.data.meta.total})` : ''}
         </h2>
         {listings.error ? (
           <ErrorState className="mt-4" error={listings.error} onRetry={() => void listings.refetch()} />
@@ -112,7 +112,7 @@ export default function UserProfilePage() {
             ))}
           </div>
         ) : listings.data.items.length === 0 ? (
-          <EmptyState icon={Building2} title="Идэвхтэй зар алга" description="Энэ хэрэглэгч одоогоор зар нийтлээгүй байна." />
+          <EmptyState icon={Building2} title="Идэвхтэй зарлал алга" description="Энэ хэрэглэгч одоогоор зарлал нийтлээгүй байна." />
         ) : (
           <>
             <div className={`mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 ${listings.isPlaceholderData ? 'opacity-60' : ''}`}>

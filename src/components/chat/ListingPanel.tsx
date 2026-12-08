@@ -10,8 +10,8 @@ import { formatArea, formatPrice, listingPrice } from '@/lib/format';
 import { listingStatusLabel, listingStatusTone } from '@/lib/labels';
 
 /**
- * Баруун багана «Энэ чатын зар». Үнэ, талбайг `GET /listings/:id`-ээс авна;
- * зар нуугдсан (404) бол чатын хариунд байгаа гарчиг, зургийг л харуулна.
+ * Баруун багана «Энэ чатын зарлал». Үнэ, талбайг `GET /listings/:id`-ээс авна;
+ * зарлал нуугдсан (404) бол чатын хариунд байгаа гарчиг, зургийг л харуулна.
  */
 export function ListingPanel({ conversation }: { conversation: Conversation }) {
   const brief = conversation.listing;
@@ -28,7 +28,7 @@ export function ListingPanel({ conversation }: { conversation: Conversation }) {
 
   return (
     <div className="flex flex-col gap-3 p-5">
-      <p className="text-[13px] font-semibold text-muted">Энэ чатын зар</p>
+      <p className="text-[13px] font-semibold text-muted">Энэ чатын зарлал</p>
       {cover ? (
         <img src={cover} alt="" className="h-[170px] w-full rounded-lg object-cover" />
       ) : (
@@ -59,7 +59,7 @@ export function ListingPanel({ conversation }: { conversation: Conversation }) {
           </LinkButton>
         )}
         <LinkButton to={`/listings/${brief.id}`} size="sm" variant="secondary" fullWidth>
-          Зарыг харах
+          Зарлалыг харах
         </LinkButton>
       </div>
     </div>

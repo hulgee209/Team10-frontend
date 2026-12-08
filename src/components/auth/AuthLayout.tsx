@@ -16,7 +16,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           <p className="text-[30px] font-bold leading-tight tracking-display text-surface">
             Хайх, харьцуулах, түрээслэх — нэг дороос.
           </p>
-          <p className="text-base leading-[150%] text-border">Нэг бүртгэлээр зар хайж, өөрийн байрыг ч нийтэлнэ.</p>
+          <p className="text-base leading-[150%] text-border">Нэг бүртгэлээр зарлал хайж, өөрийн байрыг ч нийтэлнэ.</p>
         </div>
       </aside>
       <main className="flex flex-1 flex-col">

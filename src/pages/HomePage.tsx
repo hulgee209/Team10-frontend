@@ -71,13 +71,13 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-navy/55 to-navy/85" />
       <div className="relative flex max-w-[900px] flex-col items-center gap-[18px] text-center">
         <Badge tone="blue">
-          Улаанбаатар{total !== undefined ? ` · ${formatNumber(total)} идэвхтэй зар` : ''}
+          Улаанбаатар{total !== undefined ? ` · ${formatNumber(total)} идэвхтэй зарлал` : ''}
         </Badge>
         <h1 className="text-4xl font-bold leading-[112%] tracking-[-0.03em] text-surface sm:text-5xl lg:text-[52px]">
           Дараагийн гэрээ нэгж үнээр нь харьцуулж олоорой
         </h1>
         <p className="text-base text-border sm:text-lg">
-          Түрээсийн болон худалдах зарыг газрын зураг дээр харж, ₮/м²-ээр нь шууд жишээрэй.
+          Түрээсийн болон худалдах зарлалыг газрын зураг дээр харж, ₮/м²-ээр нь шууд жишээрэй.
         </p>
       </div>
 
@@ -89,7 +89,7 @@ function Hero() {
         className="relative mt-10 flex w-full max-w-[980px] flex-col gap-3.5 rounded-[20px] bg-surface p-5 shadow-[0_20px_50px_rgba(15,23,42,0.35)]"
       >
         <Segmented
-          aria-label="Зарын төрөл"
+          aria-label="Зарлалын төрөл"
           value={listingType}
           onChange={(v) => {
             setListingType(v);
@@ -136,7 +136,7 @@ function Hero() {
   );
 }
 
-// ------------------------------------------------------------------ шинэ зарууд
+// ------------------------------------------------------------------ шинэ зарлалууд
 
 const TYPE_CHIPS: (PropertyType | 'ALL')[] = ['ALL', 'APARTMENT', 'HOUSE', 'OFFICE', 'GER'];
 
@@ -153,8 +153,8 @@ function NewListings() {
     <section className="flex flex-col gap-6">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-display text-text">Шинээр нэмэгдсэн зарууд</h2>
-          <p className="mt-1 text-sm text-muted">Хамгийн сүүлд нийтлэгдсэн зарууд</p>
+          <h2 className="text-2xl font-bold tracking-display text-text">Шинээр нэмэгдсэн зарлалууд</h2>
+          <p className="mt-1 text-sm text-muted">Хамгийн сүүлд нийтлэгдсэн зарлалууд</p>
         </div>
         <Link
           to={`/search${toSearchString({ sort: 'newest', propertyType: query.propertyType })}`}
@@ -181,7 +181,7 @@ function NewListings() {
               ))}
           {!isPending && !data.items.length && (
             <p className="col-span-full rounded-lg border border-dashed border-border-strong py-12 text-center text-sm text-muted">
-              Одоогоор энэ төрлийн зар алга байна.
+              Одоогоор энэ төрлийн зарлал алга байна.
             </p>
           )}
         </div>
@@ -232,7 +232,7 @@ function DistrictSection() {
   );
 }
 
-/** Идэвхтэй түрээсийн зарын тоо, дундаж ₮/м² — 🔓 `GET /stats/districts?listingType=RENT`. */
+/** Идэвхтэй түрээсийн зарлалын тоо, дундаж ₮/м² — 🔓 `GET /stats/districts?listingType=RENT`. */
 function DistrictCard({
   district,
   photo,
@@ -256,7 +256,7 @@ function DistrictCard({
       <div className="relative p-[18px]">
         <p className="text-xl font-bold text-surface">{district.name}</p>
         <p className="text-[13px] text-border">
-          {loading ? '…' : `${formatNumber(stats?.activeListings ?? 0)} зар`}
+          {loading ? '…' : `${formatNumber(stats?.activeListings ?? 0)} зарлал`}
           {avg !== null && ` · ${formatNumber(avg)} ₮/м²/сар`}
         </p>
       </div>
@@ -267,9 +267,9 @@ function DistrictCard({
 // ------------------------------------------------------------------ онцлог
 
 const FEATURES = [
-  { icon: Columns3, title: 'Нэгж үнээр харьцуулах', text: '2–4 зарыг ₮/м², дунджаас зөрүүгээр нь зэрэгцүүлж, хамгийн ашигтайг тодруулна.' },
+  { icon: Columns3, title: 'Нэгж үнээр харьцуулах', text: '2–4 зарлалыг ₮/м², дунджаас зөрүүгээр нь зэрэгцүүлж, хамгийн ашигтайг тодруулна.' },
   { icon: Map, title: 'Газрын зураг дээр хайх', text: 'Үнийн тэмдэгтэй pin-ээр бүсээ сонгоод «Энэ бүсэд хайх» дарахад л болно.' },
-  { icon: MessageCircle, title: 'Эзэмшигчтэй шууд чатлах', text: 'Зар бүрээс эзэмшигчтэй бодит цагт чатлаж, түрээсийн хүсэлт илгээнэ.' },
+  { icon: MessageCircle, title: 'Эзэмшигчтэй шууд чатлах', text: 'Зарлал бүрээс эзэмшигчтэй бодит цагт чатлаж, түрээсийн хүсэлт илгээнэ.' },
 ];
 
 function Features() {
@@ -293,10 +293,10 @@ function OwnerCta() {
     <section className="flex flex-col items-start gap-6 rounded-2xl bg-gradient-to-b from-primary to-navy px-8 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-12">
       <div>
         <h2 className="text-[28px] font-bold leading-tight tracking-display text-surface">Байраа түрээслүүлэх үү?</h2>
-        <p className="mt-2 text-base text-primary-100">Зараа үнэгүй нийтэлж, ирсэн хүсэлтүүдээ нэг самбараас удирдаарай.</p>
+        <p className="mt-2 text-base text-primary-100">Зарлалаа үнэгүй нийтэлж, ирсэн хүсэлтүүдээ нэг самбараас удирдаарай.</p>
       </div>
       <LinkButton to="/listings/new" variant="white" icon={Plus}>
-        Зар нийтлэх
+        Зарлал нийтлэх
       </LinkButton>
     </section>
   );

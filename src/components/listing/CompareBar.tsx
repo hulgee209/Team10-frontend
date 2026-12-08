@@ -51,8 +51,8 @@ export function CompareBar() {
             Харьцуулах
           </LinkButton>
         ) : (
-          <span className="shrink-0 rounded-md bg-primary/40 px-3 py-2 text-[13px] font-semibold text-surface/80" title={`Дор хаяж ${COMPARE_MIN} зар сонгоно уу`}>
-            {COMPARE_MIN}+ зар сонго
+          <span className="shrink-0 rounded-md bg-primary/40 px-3 py-2 text-[13px] font-semibold text-surface/80" title={`Дор хаяж ${COMPARE_MIN} зарлал сонгоно уу`}>
+            {COMPARE_MIN}+ зарлал сонго
           </span>
         )}
       </div>

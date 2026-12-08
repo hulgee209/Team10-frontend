@@ -36,14 +36,14 @@ export function useFavoriteToggle() {
       toast.error(errorMessage(err));
     },
     onSuccess: (_d, { favorite }) => {
-      toast.success(favorite ? 'Хадгалсан зарт нэмлээ' : 'Хадгалсан зараас хаслаа');
+      toast.success(favorite ? 'Хадгалсан зарлалд нэмлээ' : 'Хадгалсан зарлалаас хаслаа');
     },
     onSettled: () => qc.invalidateQueries({ queryKey: qk.favorites }),
   });
 
   return (listingId: number, currentlyFavorite: boolean) => {
     if (!user) {
-      toast.info('Зар хадгалахын тулд нэвтэрнэ үү.');
+      toast.info('Зарлал хадгалахын тулд нэвтэрнэ үү.');
       navigate('/login', { state: { from: location } });
       return;
     }

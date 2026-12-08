@@ -72,9 +72,9 @@ export function BasicsSection({ values, errors, set, typeLocked }: SectionProps 
     <FormSection
       id="basics"
       title="Төрөл, гарчиг"
-      subtitle={typeLocked ? 'Зарын төрлийг (түрээс / худалдах) өөрчлөх боломжгүй' : 'Зарын төрлийг нийтэлсний дараа өөрчлөх боломжгүй'}
+      subtitle={typeLocked ? 'Зарлалын төрлийг (түрээс / худалдах) өөрчлөх боломжгүй' : 'Зарлалын төрлийг нийтэлсний дараа өөрчлөх боломжгүй'}
     >
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Зарын төрөл">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Зарлалын төрөл">
         {TYPE_CARDS.map(({ value, title, text, icon: Icon }) => {
           const active = values.listingType === value;
           return (
@@ -203,7 +203,7 @@ function PriceInsight({ values }: { values: FormValues }) {
         Нэгж талбайн үнэ: {formatNumber(pps)} ₮/м²{rent && '/сар'}
         {diff !== null && diff !== 0 && ` — дүүргийн дунджаас ${Math.abs(diff).toFixed(1)}% ${diff > 0 ? 'өндөр' : 'бага'}`}
         {diff === 0 && ' — дүүргийн дундажтай тэнцүү'}
-        {values.districtId && avg === null && stats && ' — энэ дүүрэгт харьцуулах зар алга'}
+        {values.districtId && avg === null && stats && ' — энэ дүүрэгт харьцуулах зарлал алга'}
       </span>
     </p>
   );

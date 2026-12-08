@@ -18,7 +18,7 @@ export function useListingActions() {
 
   const status = useMutation({
     mutationFn: ({ id, to }: { id: number; to: SettableListingStatus }) => changeListingStatus(id, to),
-    onSuccess: (l) => toast.success(`Зарын төлөв: ${listingStatusLabel[l.status]}`),
+    onSuccess: (l) => toast.success(`Зарлалын төлөв: ${listingStatusLabel[l.status]}`),
     onError: (err) => toast.error(errorMessage(err)),
     // 409 (төлөв аль хэдийн өөрчлөгдсөн) үед ч өгөгдлийг дахин татна.
     onSettled: () => refresh(),
@@ -28,7 +28,7 @@ export function useListingActions() {
     mutationFn: (id: number) => deleteListing(id),
     onSuccess: (_d, id) => {
       compareStore.remove(id);
-      toast.success('Зар устгагдлаа');
+      toast.success('Зарлал устгагдлаа');
     },
     onError: (err) => {
       toast.error(errorMessage(err));
@@ -43,8 +43,8 @@ export function useListingActions() {
     /** Баталгаажуулсны дараа устгана. Устгасан бол true. */
     async deleteWithConfirm(id: number, title: string) {
       const ok = await confirm({
-        title: 'Зарыг устгах уу?',
-        message: `«${title}» зар түүний зураг, ирсэн хүсэлт, чаттайгаа бүрмөсөн устна. Энэ үйлдлийг буцаах боломжгүй.`,
+        title: 'Зарлалыг устгах уу?',
+        message: `«${title}» зарлал түүний зураг, ирсэн хүсэлт, чаттайгаа бүрмөсөн устна. Энэ үйлдлийг буцаах боломжгүй.`,
         confirmLabel: 'Устгах',
         danger: true,
       });

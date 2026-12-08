@@ -29,7 +29,7 @@ export const uploadAvatar = (file: File) => {
   return apiData<User>('/users/me/avatar', { method: 'POST', body: fd });
 };
 
-/** 🔓 `GET /users/:id` — дундаж үнэлгээ, идэвхтэй зарын тоотой. */
+/** 🔓 `GET /users/:id` — дундаж үнэлгээ, идэвхтэй зарлалын тоотой. */
 export const getUser = (id: number) => apiData<PublicProfile>(`/users/${id}`);
 
 /** 🔓 `GET /users/:id/reviews` — хэрэглэгчийн авсан үнэлгээ, шинэ нь эхэндээ. */

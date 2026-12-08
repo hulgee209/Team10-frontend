@@ -1,10 +1,10 @@
-// Зарын зургийн файлын дүрэм — backend-ийн ImageFilesPipe, MAX_PHOTOS_PER_LISTING-тэй ижил.
+// Зарлалын зургийн файлын дүрэм — backend-ийн ImageFilesPipe, MAX_PHOTOS_PER_LISTING-тэй ижил.
 
 export const MAX_PHOTOS = 10;
 export const MAX_BYTES = 5 * 1024 * 1024;
 export const ACCEPT = ['image/jpeg', 'image/png'];
 
-/** Шинэ зар: зургийг зар үүссэний дараа upload хийнэ, тиймээс түр хадгална. */
+/** Шинэ зарлал: зургийг зарлал үүссэний дараа upload хийнэ, тиймээс түр хадгална. */
 export interface LocalPhoto {
   key: string;
   file: File;
@@ -19,7 +19,7 @@ export function pickValidFiles(files: File[], currentCount: number): { ok: File[
     if (!ACCEPT.includes(f.type)) errors.push(`${f.name}: зөвхөн JPEG, PNG зураг оруулна.`);
     else if (f.size > MAX_BYTES) errors.push(`${f.name}: 5 MB-аас том байна.`);
     else if (currentCount + ok.length >= MAX_PHOTOS) {
-      errors.push(`Нэг зарт хамгийн ихдээ ${MAX_PHOTOS} зураг оруулна.`);
+      errors.push(`Нэг зарлалд хамгийн ихдээ ${MAX_PHOTOS} зураг оруулна.`);
       break;
     } else ok.push(f);
   }

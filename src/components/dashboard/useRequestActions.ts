@@ -8,8 +8,8 @@ import { errorMessage, isApiError } from '@/lib/errors';
 
 /**
  * Хүсэлтийн үйлдлүүд: зөвшөөрөх, татгалзах (эзэмшигч), цуцлах (түрээслэгч).
- * Амжилттай ч, 409 (төлөв өөрчлөгдсөн) ч бай хүсэлтийн хоёр жагсаалт, миний зарууд,
- * самбарын тоолуурыг дахин татна — зөвшөөрөхөд зар RENTED болж бусад хүсэлт татгалзагддаг.
+ * Амжилттай ч, 409 (төлөв өөрчлөгдсөн) ч бай хүсэлтийн хоёр жагсаалт, миний зарлалууд,
+ * самбарын тоолуурыг дахин татна — зөвшөөрөхөд зарлал RENTED болж бусад хүсэлт татгалзагддаг.
  */
 export function useRequestActions() {
   const qc = useQueryClient();
@@ -30,7 +30,7 @@ export function useRequestActions() {
 
   const approve = useMutation({
     mutationFn: (r: RentalRequest) => approveRentalRequest(r.id),
-    onSuccess: () => toast.success('Хүсэлт зөвшөөрөгдлөө. Зар «Түрээслэгдсэн» боллоо.'),
+    onSuccess: () => toast.success('Хүсэлт зөвшөөрөгдлөө. Зарлал «Түрээслэгдсэн» боллоо.'),
     onError,
     onSettled: refresh,
   });
@@ -51,7 +51,7 @@ export function useRequestActions() {
     async approve(r: RentalRequest) {
       const ok = await confirm({
         title: 'Хүсэлтийг зөвшөөрөх үү?',
-        message: `Түрээслэгч: ${r.renter.fullName}. Зөвшөөрвөл «${r.listing.title}» зар «Түрээслэгдсэн» болж, энэ зарын бусад хүлээгдэж буй хүсэлт автоматаар татгалзагдана.`,
+        message: `Түрээслэгч: ${r.renter.fullName}. Зөвшөөрвөл «${r.listing.title}» зарлал «Түрээслэгдсэн» болж, энэ зарлалын бусад хүлээгдэж буй хүсэлт автоматаар татгалзагдана.`,
         confirmLabel: 'Зөвшөөрөх',
       });
       if (ok) await approve.mutateAsync(r).catch(() => undefined);
@@ -65,7 +65,7 @@ export function useRequestActions() {
     async cancel(r: RentalRequest) {
       const ok = await confirm({
         title: 'Хүсэлтийг цуцлах уу?',
-        message: `«${r.listing.title}» зарт илгээсэн хүсэлт цуцлагдана. Дараа нь дахин илгээж болно.`,
+        message: `«${r.listing.title}» зарлалд илгээсэн хүсэлт цуцлагдана. Дараа нь дахин илгээж болно.`,
         confirmLabel: 'Цуцлах',
         cancelLabel: 'Буцах',
         danger: true,

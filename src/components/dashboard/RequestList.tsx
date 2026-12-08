@@ -33,8 +33,8 @@ export function RequestList({ side, requests }: { side: Side; requests: RentalRe
     <>
       <div className="overflow-hidden rounded-lg border border-border bg-surface">
         <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,0.7fr)_390px] gap-6 border-b border-border bg-surface-2 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-wide text-muted xl:grid">
-          <span>{side === 'received' ? 'Түрээслэгч' : 'Зар'}</span>
-          <span>{side === 'received' ? 'Зар' : 'Үнэ'}</span>
+          <span>{side === 'received' ? 'Түрээслэгч' : 'Зарлал'}</span>
+          <span>{side === 'received' ? 'Зарлал' : 'Үнэ'}</span>
           <span>Эхлэх · хугацаа</span>
           <span>Төлөв</span>
         </div>

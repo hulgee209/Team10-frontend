@@ -13,8 +13,8 @@ interface ListParams {
 }
 
 /**
- * `POST /rental-requests` — зөвхөн ACTIVE RENT зар, өөрийн биш.
- * Ижил зарт PENDING хүсэлт байвал 409.
+ * `POST /rental-requests` — зөвхөн ACTIVE RENT зарлал, өөрийн биш.
+ * Ижил зарлалд PENDING хүсэлт байвал 409.
  */
 export const createRentalRequest = (input: CreateRentalRequestInput) =>
   apiData<RentalRequest>('/rental-requests', { method: 'POST', body: json(input) });
@@ -23,7 +23,7 @@ export const createRentalRequest = (input: CreateRentalRequestInput) =>
 export const getSentRequests = (params: ListParams = {}) =>
   apiPage<RentalRequest>(`/rental-requests/sent${qs(params)}`);
 
-/** `GET /rental-requests/received` — миний зарт ирсэн (эзэмшигч). */
+/** `GET /rental-requests/received` — миний зарлалд ирсэн (эзэмшигч). */
 export const getReceivedRequests = (params: ListParams = {}) =>
   apiPage<RentalRequest>(`/rental-requests/received${qs(params)}`);
 
@@ -32,7 +32,7 @@ export const getRentalRequest = (id: number) =>
   apiData<RentalRequestDetail>(`/rental-requests/${id}`);
 
 /**
- * `POST /rental-requests/:id/approve` — зарыг RENTED болгож,
+ * `POST /rental-requests/:id/approve` — зарлалыг RENTED болгож,
  * бусад PENDING хүсэлтийг автоматаар татгалзана. Дараа нь жагсаалтуудыг дахин тат.
  */
 export const approveRentalRequest = (id: number) =>

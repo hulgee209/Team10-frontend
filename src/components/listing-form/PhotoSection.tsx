@@ -11,7 +11,7 @@ import { ACCEPT, MAX_PHOTOS, pickValidFiles, type LocalPhoto } from './photoFile
 
 const SECTION_HINT = `Эхний зураг нүүр зураг болно · JPEG, PNG, WebP · 5 MB хүртэл · ${MAX_PHOTOS} хүртэл`;
 
-// ------------------------------------------------------------------ шинэ зар (локал)
+// ------------------------------------------------------------------ шинэ зарлал (локал)
 
 export function LocalPhotoSection({ photos, onChange }: { photos: LocalPhoto[]; onChange: (p: LocalPhoto[]) => void }) {
   const toast = useToast();

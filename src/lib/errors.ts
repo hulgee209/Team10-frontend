@@ -39,39 +39,39 @@ const MESSAGES: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/^Image upload is not configured$/, 'Зураг хадгалах үйлчилгээ серверт тохируулагдаагүй байна.'],
   [/^Image upload failed$/, 'Зураг хуулахад алдаа гарлаа. Дахин оролдоно уу.'],
   // listings
-  [/^Listing not found$/, 'Зар олдсонгүй.'],
-  [/^Not your listing$/, 'Энэ зар таных биш байна.'],
-  [/^monthlyRent is required for RENT listings$/, 'Түрээсийн зарт сарын түрээсийн үнэ заавал оруулна.'],
-  [/^salePrice is required for SALE listings$/, 'Худалдах зарт үнэ заавал оруулна.'],
+  [/^Listing not found$/, 'Зарлал олдсонгүй.'],
+  [/^Not your listing$/, 'Энэ зарлал таных биш байна.'],
+  [/^monthlyRent is required for RENT listings$/, 'Түрээсийн зарлалд сарын түрээсийн үнэ заавал оруулна.'],
+  [/^salePrice is required for SALE listings$/, 'Худалдах зарлалд үнэ заавал оруулна.'],
   [/^minPrice must be <= maxPrice$/, 'Доод үнэ дээд үнээс их байж болохгүй.'],
-  [/^Cannot change status from (\w+) to (\w+)$/, 'Зарын төлөв өөрчлөгдсөн байна. Жагсаалтыг шинэчиллээ.'],
-  [/^(\w+) is only for (\w+) listings$/, 'Энэ төлөв энэ төрлийн зарт тохирохгүй.'],
-  [/^This listing is not active$/, 'Энэ зар идэвхгүй байна.'],
-  [/^Listings must have the same listingType$/, 'Ижил төрлийн (түрээс эсвэл худалдах) зар сонгоно уу.'],
+  [/^Cannot change status from (\w+) to (\w+)$/, 'Зарлалын төлөв өөрчлөгдсөн байна. Жагсаалтыг шинэчиллээ.'],
+  [/^(\w+) is only for (\w+) listings$/, 'Энэ төлөв энэ төрлийн зарлалд тохирохгүй.'],
+  [/^This listing is not active$/, 'Энэ зарлал идэвхгүй байна.'],
+  [/^Listings must have the same listingType$/, 'Ижил төрлийн (түрээс эсвэл худалдах) зарлал сонгоно уу.'],
   // photos
   [/^No image uploaded$/, 'Зураг сонгоно уу.'],
   [/^Photo not found$/, 'Зураг олдсонгүй.'],
   [/^(.+): only JPEG(, PNG or WebP| or PNG) allowed$/, (m) => `${m[1]}: зөвхөн JPEG, PNG зураг оруулна.`],
   [/^(.+): max size is 5 MB$/, (m) => `${m[1]}: 5 MB-аас том байна.`],
-  [/^A listing can have at most (\d+) photos$/, (m) => `Нэг зарт хамгийн ихдээ ${m[1]} зураг оруулна.`],
+  [/^A listing can have at most (\d+) photos$/, (m) => `Нэг зарлалд хамгийн ихдээ ${m[1]} зураг оруулна.`],
   // rental requests
-  [/^You already have a pending request for this listing$/, 'Та энэ зарт хүсэлт илгээсэн байна.'],
-  [/^This listing is not accepting requests$/, 'Энэ зар одоо хүсэлт хүлээж авахгүй байна.'],
-  [/^Rental requests are only for RENT listings$/, 'Түрээсийн хүсэлтийг зөвхөн түрээсийн зарт илгээнэ.'],
-  [/^You cannot request your own listing$/, 'Өөрийн зарт хүсэлт илгээх боломжгүй.'],
+  [/^You already have a pending request for this listing$/, 'Та энэ зарлалд хүсэлт илгээсэн байна.'],
+  [/^This listing is not accepting requests$/, 'Энэ зарлал одоо хүсэлт хүлээж авахгүй байна.'],
+  [/^Rental requests are only for RENT listings$/, 'Түрээсийн хүсэлтийг зөвхөн түрээсийн зарлалд илгээнэ.'],
+  [/^You cannot request your own listing$/, 'Өөрийн зарлалд хүсэлт илгээх боломжгүй.'],
   [/^Minimum rental period is (\d+) months$/, (m) => `Хамгийн багадаа ${m[1]} сар түрээслэнэ.`],
   [/^startDate cannot be in the past$/, 'Эхлэх огноо өнгөрсөн байж болохгүй.'],
   [/^Rental request not found$/, 'Хүсэлт олдсонгүй.'],
   [/^Only PENDING requests can be cancelled$/, 'Зөвхөн хүлээгдэж буй хүсэлтийг цуцална.'],
   [/^Request (was already answered|is already \w+)$/, 'Энэ хүсэлтэд аль хэдийн хариу өгсөн байна.'],
-  [/^Only the listing owner can respond$/, 'Зөвхөн зарын эзэмшигч хариу өгнө.'],
+  [/^Only the listing owner can respond$/, 'Зөвхөн зарлалын эзэмшигч хариу өгнө.'],
   // reviews
   [/^You already reviewed this rental$/, 'Та энэ түрээсэд үнэлгээ өгсөн байна.'],
   [/^You can only review an approved rental$/, 'Зөвхөн зөвшөөрөгдсөн түрээсэд үнэлгээ өгнө.'],
   [/^You can only edit your own review$/, 'Зөвхөн өөрийн үнэлгээг засна.'],
   [/^Review not found$/, 'Үнэлгээ олдсонгүй.'],
   // chat / other
-  [/^You cannot message yourself$/, 'Өөрийн зарын эзэмшигчид мессеж бичих боломжгүй.'],
+  [/^You cannot message yourself$/, 'Өөрийн зарлалын эзэмшигчид мессеж бичих боломжгүй.'],
   [/^Conversation not found$/, 'Чат олдсонгүй.'],
   [/^Saved search not found$/, 'Хадгалсан хайлт олдсонгүй.'],
   [/^Notification not found$/, 'Мэдэгдэл олдсонгүй.'],
@@ -87,7 +87,7 @@ function translateMessage(message: string): string | null {
 
 /**
  * Хэрэглэгчид харуулах монгол мессеж.
- * `overrides`-оор тухайн дэлгэцэд тохирсон текст өгч болно, жишээ нь `{ NOT_FOUND: 'Зар олдсонгүй' }`.
+ * `overrides`-оор тухайн дэлгэцэд тохирсон текст өгч болно, жишээ нь `{ NOT_FOUND: 'Зарлал олдсонгүй' }`.
  */
 export function errorMessage(
   err: unknown,

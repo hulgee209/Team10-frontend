@@ -54,7 +54,7 @@ export function DeleteAccountCard() {
       <div className="max-w-[560px]">
         <h2 className="text-lg font-bold text-danger">Бүртгэл устгах</h2>
         <p className="mt-1 text-sm text-text-2">
-          Таны зарууд, илгээсэн болон ирсэн хүсэлт, чат, үнэлгээ, хадгалсан зүйлс бүгд бүрмөсөн устна. Буцаах боломжгүй.
+          Таны зарлалууд, илгээсэн болон ирсэн хүсэлт, чат, үнэлгээ, хадгалсан зүйлс бүгд бүрмөсөн устна. Буцаах боломжгүй.
         </p>
       </div>
       <Button variant="danger" size="sm" icon={Trash2} onClick={() => setOpen(true)}>

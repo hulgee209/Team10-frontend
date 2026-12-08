@@ -37,9 +37,9 @@ import { errorMessage, fieldErrors, isApiError } from '@/lib/errors';
 import { listingStatusLabel, listingStatusTone } from '@/lib/labels';
 
 /**
- * 09 Шинэ зар нийтлэх / засах.
+ * 09 Шинэ зарлал нийтлэх / засах.
  * Шинэ: `POST /listings` (DRAFT) → `POST /listings/:id/photos` → нийтлэх бол `PATCH /listings/:id/status` ACTIVE.
- * Ингэснээр зураггүй зар хэзээ ч ACTIVE болохгүй. Засах: `PATCH /listings/:id` (зөвхөн өөрчлөгдсөн талбар),
+ * Ингэснээр зураггүй зарлал хэзээ ч ACTIVE болохгүй. Засах: `PATCH /listings/:id` (зөвхөн өөрчлөгдсөн талбар),
  * зураг шууд серверт.
  */
 export default function ListingFormPage() {
@@ -75,7 +75,7 @@ function EditListing({ id }: { id: number }) {
   if (!Number.isInteger(id) || isApiError(error, 'NOT_FOUND')) {
     return (
       <Centered>
-        <EmptyState icon={SearchX} title="Зар олдсонгүй" description="Устгагдсан эсвэл танд харагдахгүй зар байна." action={<LinkButton to="/dashboard" size="sm">Миний зарууд</LinkButton>} />
+        <EmptyState icon={SearchX} title="Зарлал олдсонгүй" description="Устгагдсан эсвэл танд харагдахгүй зарлал байна." action={<LinkButton to="/dashboard" size="sm">Миний зарлалууд</LinkButton>} />
       </Centered>
     );
   }
@@ -84,7 +84,7 @@ function EditListing({ id }: { id: number }) {
   if (!data.isOwner) {
     return (
       <Centered>
-        <EmptyState icon={Lock} title="Энэ зар таных биш" description="Зөвхөн зарын эзэмшигч засах боломжтой." action={<LinkButton to={`/listings/${id}`} size="sm">Зарыг харах</LinkButton>} />
+        <EmptyState icon={Lock} title="Энэ зарлал таных биш" description="Зөвхөн зарлалын эзэмшигч засах боломжтой." action={<LinkButton to={`/listings/${id}`} size="sm">Зарлалыг харах</LinkButton>} />
       </Centered>
     );
   }
@@ -144,7 +144,7 @@ function ListingForm(props: FormProps) {
     }
   };
 
-  // Шинэ зар: ноорог энэ төхөөрөмжид (зураггүй) автоматаар хадгалагдана.
+  // Шинэ зарлал: ноорог энэ төхөөрөмжид (зураггүй) автоматаар хадгалагдана.
   const userId = props.userId;
   useEffect(() => {
     if (mode !== 'new' || done || userId === undefined) return;
@@ -208,7 +208,7 @@ function ListingForm(props: FormProps) {
     navigate(`/listings/${id}`, { replace: mode === 'new' });
   };
 
-  // ---------------------------------------------------------------- шинэ зар илгээх
+  // ---------------------------------------------------------------- шинэ зарлал илгээх
 
   const submitNew = async (publish: boolean) => {
     if (mode !== 'new' || !ensureValid(publish)) return;
@@ -227,10 +227,10 @@ function ListingForm(props: FormProps) {
       try {
         await uploadListingPhotos(created.id, photos.map((p) => p.file));
       } catch (err) {
-        // Зар ноорог болж хадгалагдсан — засах хуудсанд зургаа дахин оруулна.
+        // Зарлал ноорог болж хадгалагдсан — засах хуудсанд зургаа дахин оруулна.
         setDone(true);
         setStage('idle');
-        toast.error(`Зар ноорог болж хадгалагдлаа, гэхдээ зураг оруулж чадсангүй: ${errorMessage(err)}`);
+        toast.error(`Зарлал ноорог болж хадгалагдлаа, гэхдээ зураг оруулж чадсангүй: ${errorMessage(err)}`);
         void qc.invalidateQueries({ queryKey: qk.listings });
         return navigate(`/listings/${created.id}/edit`, { replace: true });
       }
@@ -242,11 +242,11 @@ function ListingForm(props: FormProps) {
         await changeListingStatus(created.id, 'ACTIVE');
       } catch (err) {
         setStage('idle');
-        toast.error(`Зар ноорог болж хадгалагдлаа, нийтэлж чадсангүй: ${errorMessage(err)}`);
+        toast.error(`Зарлал ноорог болж хадгалагдлаа, нийтэлж чадсангүй: ${errorMessage(err)}`);
         return finish(created.id, 'Ноорог хадгалагдлаа');
       }
     }
-    finish(created.id, publish ? 'Зар нийтлэгдлээ' : 'Ноорог хадгалагдлаа');
+    finish(created.id, publish ? 'Зарлал нийтлэгдлээ' : 'Ноорог хадгалагдлаа');
   };
 
   // ---------------------------------------------------------------- засах
@@ -267,7 +267,7 @@ function ListingForm(props: FormProps) {
       return handleServerError(err);
     }
     if (clearedUnsupported.length) toast.info('Барьцаа, хугацаа, огноо зэрэг талбарыг хоослох боломжгүй тул хуучин утга нь үлдлээ.');
-    finish(listing.id, publish ? 'Зар нийтлэгдлээ' : 'Өөрчлөлт хадгалагдлаа');
+    finish(listing.id, publish ? 'Зарлал нийтлэгдлээ' : 'Өөрчлөлт хадгалагдлаа');
   };
 
   const canPublishFromEdit = mode === 'edit' && (listing.status === 'DRAFT' || listing.status === 'INACTIVE');
@@ -279,7 +279,7 @@ function ListingForm(props: FormProps) {
       {/* ------------------------------------------------ алхмууд */}
       <aside className="hidden xl:block">
         <div className="sticky top-24">
-          <h1 className="text-2xl font-bold tracking-display text-text">{mode === 'new' ? 'Зар нийтлэх' : 'Зар засах'}</h1>
+          <h1 className="text-2xl font-bold tracking-display text-text">{mode === 'new' ? 'Зарлал нийтлэх' : 'Зарлал засах'}</h1>
           <p className="mt-1 text-[13px] text-muted">{mode === 'new' ? 'Ноорог энэ төхөөрөмжид автоматаар хадгалагдана' : listing.title}</p>
           <StepNav values={values} errors={touched ? allErrors : {}} photoCount={photoCount} />
         </div>
@@ -295,7 +295,7 @@ function ListingForm(props: FormProps) {
         }}
       >
         <div className="xl:hidden">
-          <h1 className="text-2xl font-bold tracking-display text-text">{mode === 'new' ? 'Зар нийтлэх' : 'Зар засах'}</h1>
+          <h1 className="text-2xl font-bold tracking-display text-text">{mode === 'new' ? 'Зарлал нийтлэх' : 'Зарлал засах'}</h1>
         </div>
         {restoredNote && (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-primary-50 px-4 py-3 text-sm text-primary">
@@ -317,7 +317,7 @@ function ListingForm(props: FormProps) {
         {mode === 'edit' && (
           <div className="flex items-center gap-2 text-sm text-muted">
             Төлөв: <Badge tone={listingStatusTone[listing.status]}>{listingStatusLabel[listing.status]}</Badge>
-            {listing.status !== 'DRAFT' && <span>· төлөвийг «Миний зарууд»-аас солино</span>}
+            {listing.status !== 'DRAFT' && <span>· төлөвийг «Миний зарлалууд»-аас солино</span>}
           </div>
         )}
         <BasicsSection values={values} errors={errors} set={set} typeLocked={mode === 'edit'} />
@@ -485,7 +485,7 @@ function Preview({ values, cover }: { values: FormValues; cover?: string }) {
     listingType: values.listingType,
     propertyType: values.propertyType,
     status: 'DRAFT',
-    title: values.title.trim() || 'Зарын гарчиг',
+    title: values.title.trim() || 'Зарлалын гарчиг',
     monthlyRent: rent ? okPrice : null,
     salePrice: rent ? null : okPrice,
     priceNegotiable: values.priceNegotiable,

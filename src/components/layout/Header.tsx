@@ -89,7 +89,8 @@ export function Header({ variant = 'solid' }: HeaderProps) {
       <div className="mx-auto flex min-h-header max-w-frame items-center gap-2 px-4 py-[14px] sm:gap-4 sm:px-6 xl:gap-7 xl:px-page">
         <Logo tone={transparent ? 'hero' : 'default'} />
 
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Үндсэн цэс">
+        {/* 1280px-ээс нарийн бол цэс ☰ товч руу шилжинэ (толгой багтахгүй болдог). */}
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Үндсэн цэс">
           {items.map((n) => (
             <NavLink
               key={n.label}
@@ -111,7 +112,7 @@ export function Header({ variant = 'solid' }: HeaderProps) {
           className="flex shrink-0 items-center justify-center gap-2 rounded-md bg-navy px-3 py-3 text-sm font-semibold text-surface hover:bg-navy-2 sm:px-[18px]"
         >
           <Plus size={18} />
-          <span className="hidden sm:inline">Зар нийтлэх</span>
+          <span className="hidden sm:inline">Зарлал нийтлэх</span>
         </Link>
 
         {loading ? (
@@ -136,7 +137,7 @@ export function Header({ variant = 'solid' }: HeaderProps) {
         <button
           type="button"
           onClick={() => setMobileOpen((o) => !o)}
-          className={`flex rounded-full border p-[9px] lg:hidden ${
+          className={`flex rounded-full border p-[9px] xl:hidden ${
             transparent ? 'border-surface/30 text-surface' : 'border-border text-text-2'
           }`}
           aria-label={mobileOpen ? 'Цэс хаах' : 'Цэс нээх'}
@@ -148,7 +149,7 @@ export function Header({ variant = 'solid' }: HeaderProps) {
 
       {mobileOpen && (
         <nav
-          className="border-t border-border bg-surface px-4 py-3 shadow-raised sm:px-6 lg:hidden"
+          className="border-t border-border bg-surface px-4 py-3 shadow-raised sm:px-6 xl:hidden"
           aria-label="Үндсэн цэс"
         >
           <ul className="flex flex-col gap-1">
@@ -168,7 +169,7 @@ export function Header({ variant = 'solid' }: HeaderProps) {
 }
 
 function navClass(active: boolean, transparent: boolean) {
-  const base = 'flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors';
+  const base = 'flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors';
   if (transparent) {
     return `${base} font-medium ${active ? 'bg-surface/15 text-surface' : 'text-surface/90 hover:bg-surface/10'}`;
   }
@@ -243,7 +244,7 @@ function UserMenu({ transparent }: { transparent: boolean }) {
       >
         <Avatar name={user.fullName} url={user.avatarUrl} size={32} />
         <span
-          className={`hidden max-w-[140px] truncate text-sm font-medium md:inline ${
+          className={`hidden max-w-[140px] truncate text-sm font-medium md:inline xl:hidden 2xl:inline ${
             transparent ? 'text-surface' : 'text-text'
           }`}
         >
@@ -268,7 +269,7 @@ function UserMenu({ transparent }: { transparent: boolean }) {
             Профайл
           </MenuLink>
           <MenuLink to="/dashboard" icon={<LayoutDashboard size={16} />} onClick={() => setOpen(false)}>
-            Миний зарууд, ирсэн хүсэлт
+            Миний зарлалууд, ирсэн хүсэлт
           </MenuLink>
           <MenuLink to="/dashboard?tab=sent" icon={<Send size={16} />} onClick={() => setOpen(false)}>
             Илгээсэн хүсэлт

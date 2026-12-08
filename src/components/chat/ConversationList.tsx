@@ -12,7 +12,7 @@ import { formatChatTime } from '@/lib/format';
 type Filter = 'all' | 'OWNER' | 'CLIENT';
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'all', label: 'Бүгд' },
-  { value: 'OWNER', label: 'Миний заруудад' },
+  { value: 'OWNER', label: 'Миний зарлалуудад' },
   { value: 'CLIENT', label: 'Миний асуусан' },
 ];
 
@@ -24,7 +24,7 @@ interface Props {
   myId: number;
 }
 
-/** Зүүн багана: хайлт (нэр, зар), «Бүгд / Миний заруудад / Миний асуусан», чатын жагсаалт. */
+/** Зүүн багана: хайлт (нэр, зарлал), «Бүгд / Миний зарлалуудад / Миний асуусан», чатын жагсаалт. */
 export function ConversationList({ conversations, error, onRetry, activeId, myId }: Props) {
   const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
@@ -48,7 +48,7 @@ export function ConversationList({ conversations, error, onRetry, activeId, myId
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Нэр, зараар хайх"
+            placeholder="Нэр, зарлалаар хайх"
             aria-label="Чат хайх"
             className="w-full bg-transparent text-sm text-text outline-none placeholder:text-subtle"
           />
@@ -65,7 +65,7 @@ export function ConversationList({ conversations, error, onRetry, activeId, myId
           <EmptyState
             icon={MessagesSquare}
             title={conversations.length === 0 ? 'Чат алга' : 'Илэрц олдсонгүй'}
-            description={conversations.length === 0 ? 'Зарын хуудаснаас «Эзэмшигчтэй чатлах» дарж эхлүүлнэ.' : undefined}
+            description={conversations.length === 0 ? 'Зарлалын хуудаснаас «Эзэмшигчтэй чатлах» дарж эхлүүлнэ.' : undefined}
           />
         ) : (
           <ul>
@@ -97,7 +97,7 @@ function ConversationItem({ conversation: c, active, myId }: { conversation: Con
           </span>
           <span className="block truncate text-xs text-muted">
             {c.listing.title}
-            {c.myRole === 'OWNER' && ' · таны зар'}
+            {c.myRole === 'OWNER' && ' · таны зарлал'}
           </span>
           <span className="mt-0.5 flex items-center gap-2">
             <span className={`truncate text-[13px] ${unread ? 'font-semibold text-text' : 'text-muted'}`}>

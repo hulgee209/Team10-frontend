@@ -11,7 +11,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 
 /**
  * 11 Мессеж — `/chat`, `/chat/:id`.
- * ≥1280: жагсаалт | чат | зар; ≥1024: жагсаалт | чат; түүнээс бага: жагсаалт эсвэл чат.
+ * ≥1280: жагсаалт | чат | зарлал; ≥1024: жагсаалт | чат; түүнээс бага: жагсаалт эсвэл чат.
  * Шинэ мессеж socket-оор ирж cache-д нэмэгдэнэ (RealtimeProvider).
  */
 export default function ChatPage() {

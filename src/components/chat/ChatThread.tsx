@@ -120,7 +120,7 @@ function ThreadHeader({ conversation: c }: { conversation: Conversation }) {
           {c.otherUser.fullName}
         </Link>
         <p className="truncate text-xs text-muted">
-          {c.myRole === 'CLIENT' ? 'Зар эзэмшигч' : 'Сонирхогч'}
+          {c.myRole === 'CLIENT' ? 'Зарлал эзэмшигч' : 'Сонирхогч'}
           <span className="xl:hidden"> · {c.listing.title}</span>
         </p>
       </div>
@@ -187,7 +187,7 @@ function MessageList({ id, myId, conversation, messages, hasMore, loadingMore, l
       )}
       {messages.length === 0 && (
         <p className="py-10 text-center text-sm text-muted">
-          «{conversation.listing.title}» зарын талаар {conversation.otherUser.fullName}-тэй ярилцаж эхлээрэй.
+          «{conversation.listing.title}» зарлалын талаар {conversation.otherUser.fullName}-тэй ярилцаж эхлээрэй.
         </p>
       )}
       <ol className="flex flex-col gap-3">

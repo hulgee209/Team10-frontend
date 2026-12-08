@@ -38,7 +38,7 @@ const TABS: Tab[] = ['users', 'listings', 'reviews'];
 
 /**
  * ФШ-18 Админ удирдлага — зөвхөн ADMIN (`AdminRoute`).
- * Хэрэглэгч хаах, зар нуух, зохисгүй үнэлгээ нуух. API: `/admin/*`, зар нуух нь `PATCH /listings/:id/status`.
+ * Хэрэглэгч хаах, зарлал нуух, зохисгүй үнэлгээ нуух. API: `/admin/*`, зарлал нуух нь `PATCH /listings/:id/status`.
  */
 export default function AdminPage() {
   const [params, setParams] = useSearchParams();
@@ -54,14 +54,14 @@ export default function AdminPage() {
         </span>
         <div>
           <h1 className="text-[28px] font-bold tracking-snug text-text">Админ удирдлага</h1>
-          <p className="text-sm text-muted">Хэрэглэгч хаах, зохисгүй зар болон үнэлгээг нуух</p>
+          <p className="text-sm text-muted">Хэрэглэгч хаах, зохисгүй зарлал болон үнэлгээг нуух</p>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard icon={Users} label="Хэрэглэгч" value={s?.users} note={s && `${s.blockedUsers} хаагдсан`} />
-        <StatCard icon={Building2} label="Идэвхтэй зар" value={s?.listings.ACTIVE} note={s && `нийт ${Object.values(s.listings).reduce((a, b) => a + b, 0)}`} />
-        <StatCard icon={EyeOff} label="Нуусан зар" value={s?.listings.INACTIVE} />
+        <StatCard icon={Building2} label="Идэвхтэй зарлал" value={s?.listings.ACTIVE} note={s && `нийт ${Object.values(s.listings).reduce((a, b) => a + b, 0)}`} />
+        <StatCard icon={EyeOff} label="Нуусан зарлал" value={s?.listings.INACTIVE} />
         <StatCard icon={MessageSquareText} label="Үнэлгээ" value={s?.reviews} note={s && `${s.hiddenReviews} нуусан`} />
       </div>
 
@@ -72,7 +72,7 @@ export default function AdminPage() {
           onChange={(t) => setParams(t === 'users' ? {} : { tab: t }, { replace: true })}
           tabs={[
             { value: 'users', label: 'Хэрэглэгчид' },
-            { value: 'listings', label: 'Зарууд' },
+            { value: 'listings', label: 'Зарлалууд' },
             { value: 'reviews', label: 'Үнэлгээ' },
           ]}
         />
@@ -270,7 +270,7 @@ function UsersTab() {
               </p>
             </div>
             <div className="text-right text-[13px] text-muted">
-              <p>{u.listingsCount} зар</p>
+              <p>{u.listingsCount} зарлал</p>
               <p className="text-xs text-subtle">Бүртгүүлсэн {formatDate(u.createdAt)}</p>
             </div>
             {u.role !== 'ADMIN' && u.id !== me?.id ? (
@@ -312,12 +312,12 @@ function ListingsTab() {
   });
   const hide = useAdminMutation(
     (l: AdminListing) => changeListingStatus(l.id, 'INACTIVE'),
-    (l) => `«${l.title}» зарыг нуулаа`,
+    (l) => `«${l.title}» зарлалыг нуулаа`,
   );
 
   const onHide = async (l: AdminListing) => {
     const ok = await confirm({
-      title: 'Зарыг нуух уу?',
+      title: 'Зарлалыг нуух уу?',
       message: `«${l.title}» хайлт, газрын зураг дээр харагдахаа болино. Эзэмшигч нь дахин нийтэлж болно.`,
       confirmLabel: 'Нуух',
       danger: true,
@@ -342,7 +342,7 @@ function ListingsTab() {
       </div>
       <ListBody
         query={query}
-        empty="Зар олдсонгүй"
+        empty="Зарлал олдсонгүй"
         page={list.page}
         setPage={list.setPage}
         render={(l: AdminListing) => {

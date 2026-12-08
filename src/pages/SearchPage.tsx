@@ -90,7 +90,7 @@ export default function SearchPage() {
             <div>
               <Title query={query} />
               <p className="mt-0.5 text-[13px] text-muted">
-                {total !== undefined ? `${formatNumber(total)} зар` : 'Ачаалж байна…'}
+                {total !== undefined ? `${formatNumber(total)} зарлал` : 'Ачаалж байна…'}
                 {points.data && ` · газрын зургийн бүсэд ${formatNumber(points.data.length)}`}
               </p>
             </div>
@@ -118,7 +118,7 @@ export default function SearchPage() {
           ) : !list.data.items.length ? (
             <EmptyState
               icon={SearchX}
-              title="Тохирох зар олдсонгүй"
+              title="Тохирох зарлал олдсонгүй"
               description="Шүүлтүүрээ өөрчилж, эсвэл газрын зургийн бүсээ томруулж үзнэ үү."
               action={
                 <Button variant="secondary" size="sm" onClick={() => setSp(query.listingType ? { listingType: query.listingType } : {})}>
@@ -218,7 +218,7 @@ function Title({ query }: { query: ListingQuery }) {
   const { data: districts = [] } = useDistricts();
   const names = (query.districtIds ?? []).map((id) => districts.find((d) => d.id === id)?.name).filter(Boolean);
   const kind = query.listingType === 'SALE' ? 'худалдах' : 'түрээсийн';
-  const what = query.propertyType ? propertyTypeLabel[query.propertyType].toLowerCase() : 'зарууд';
+  const what = query.propertyType ? propertyTypeLabel[query.propertyType].toLowerCase() : 'зарлалууд';
   const where = names.length ? `${names.join(', ')} дахь ` : '';
   const text = `${where}${kind} ${what}`;
   return (

@@ -19,7 +19,7 @@ interface Props {
 
 /**
  * 04 Түрээсийн хүсэлт илгээх — `POST /rental-requests` `{ listingId, startDate, months, note? }`.
- * Эхний төлбөр = сарын түрээс + барьцаа (frontend тооцно). 409 → «Та энэ зарт хүсэлт илгээсэн байна».
+ * Эхний төлбөр = сарын түрээс + барьцаа (frontend тооцно). 409 → «Та энэ зарлалд хүсэлт илгээсэн байна».
  */
 export function RentalRequestModal({ listing, open, onClose }: Props) {
   const qc = useQueryClient();

@@ -63,7 +63,7 @@ export function FilterBar({ query, update }: FilterBarProps) {
         </form>
 
         <Segmented
-          aria-label="Зарын төрөл"
+          aria-label="Зарлалын төрөл"
           value={listingType}
           onChange={(v) => update({ listingType: v, minPrice: undefined, maxPrice: undefined })}
           options={toOptions(listingTypeLabel)}
@@ -277,7 +277,7 @@ function AllFiltersModal({ open, onClose, query, update }: { open: boolean; onCl
         </div>
         <div>
           <p className="mb-1 text-sm font-semibold text-text">Тохижилт</p>
-          <p className="mb-3 text-xs text-muted">Сонгосон бүгдийг агуулсан зарууд</p>
+          <p className="mb-3 text-xs text-muted">Сонгосон бүгдийг агуулсан зарлалууд</p>
           <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
             {amenities.map((a) => (
               <Checkbox
@@ -348,7 +348,7 @@ function SaveSearchModal({ open, onClose, query }: { open: boolean; onClose: () 
       >
         <Input label="Нэр" value={name} maxLength={100} onChange={(e) => setName(e.target.value)} error={error} />
         <p className="text-xs text-muted">
-          Зарын төрөл, хөрөнгийн төрөл, дүүрэг, үнэ, өрөө, тохижилт хадгалагдана. Түлхүүр үг болон талбайн шүүлтүүр хадгалагдахгүй.
+          Зарлалын төрөл, хөрөнгийн төрөл, дүүрэг, үнэ, өрөө, тохижилт хадгалагдана. Түлхүүр үг болон талбайн шүүлтүүр хадгалагдахгүй.
         </p>
         <div className="flex gap-2.5">
           <Button variant="secondary" className="flex-1" onClick={onClose} disabled={mutation.isPending}>
@@ -368,7 +368,7 @@ function defaultName(q: ListingQuery, districts: { id: number; name: string }[])
   const names = (q.districtIds ?? []).map((id) => districts.find((d) => d.id === id)?.name).filter(Boolean);
   if (names.length) parts.push(names.join(', '));
   if (q.rooms) parts.push(`${q.rooms}+ өрөө`);
-  parts.push(q.propertyType ? propertyTypeLabel[q.propertyType] : 'зар');
+  parts.push(q.propertyType ? propertyTypeLabel[q.propertyType] : 'зарлал');
   parts.push(q.listingType === 'SALE' ? '(худалдах)' : '(түрээс)');
   return parts.join(' ').slice(0, 100);
 }

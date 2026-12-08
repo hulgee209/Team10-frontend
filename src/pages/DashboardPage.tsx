@@ -25,7 +25,7 @@ const PAGE_SIZE = 10;
 /**
  * 10 Эзэмшигчийн самбар + 14 илгээсэн хүсэлт.
  * Тоолуур: `GET /users/me/stats`. Ирсэн: `GET /rental-requests/received`, илгээсэн: `/sent`,
- * миний зарууд: `GET /listings/mine`. Таб, төлөв, хуудас нь URL-д (`?tab=sent&status=PENDING&page=2`).
+ * миний зарлалууд: `GET /listings/mine`. Таб, төлөв, хуудас нь URL-д (`?tab=sent&status=PENDING&page=2`).
  */
 export default function DashboardPage() {
   const [sp] = useSearchParams();
@@ -54,7 +54,7 @@ function Header({ title, subtitle }: { title: string; subtitle: string }) {
         <p className="mt-1 text-[15px] text-muted">{subtitle}</p>
       </div>
       <LinkButton to="/listings/new" variant="dark" icon={Plus}>
-        Зар нийтлэх
+        Зарлал нийтлэх
       </LinkButton>
     </div>
   );
@@ -148,13 +148,13 @@ function ReceivedTab({ stats }: { stats?: MyStats }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <Header title="Ирсэн хүсэлт" subtitle="Таны зарууддаа ирсэн түрээсийн хүсэлтүүд" />
+      <Header title="Ирсэн хүсэлт" subtitle="Таны зарлалууддаа ирсэн түрээсийн хүсэлтүүд" />
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <StatCard label="Хүлээгдэж буй" value={stats?.received.PENDING} note="Хариу хүлээж байна" icon={Clock} tone="bg-warning-50 text-warning" />
         <StatCard label="Зөвшөөрсөн" value={stats?.received.APPROVED} note="Нийт" icon={Check} tone="bg-success-50 text-success" />
         <StatCard label="Татгалзсан" value={stats?.received.REJECTED} note="Нийт" icon={X} tone="bg-danger-50 text-danger" />
         <StatCard
-          label="Идэвхтэй зар"
+          label="Идэвхтэй зарлал"
           value={stats?.listings.ACTIVE}
           note={stats ? `${formatNumber(stats.totalViews)} үзэлт` : '…'}
           icon={ListChecks}
@@ -173,7 +173,7 @@ function ReceivedTab({ stats }: { stats?: MyStats }) {
             icon={Inbox}
             className="rounded-lg border border-dashed border-border-strong bg-surface"
             title={status ? `${requestStatusLabel[status]} хүсэлт алга` : 'Одоогоор хүсэлт ирээгүй байна'}
-            description="Түрээсийн зарт хүсэлт ирэхэд энд харагдаж, мэдэгдэл ирнэ."
+            description="Түрээсийн зарлалд хүсэлт ирэхэд энд харагдаж, мэдэгдэл ирнэ."
           />
         ) : (
           <div className={list.isPlaceholderData ? 'opacity-60' : ''}>
@@ -183,7 +183,7 @@ function ReceivedTab({ stats }: { stats?: MyStats }) {
         )}
         <p className="flex items-start gap-2.5 rounded-md bg-primary-50 px-4 py-3 text-[13px] text-primary">
           <Info size={16} className="mt-px shrink-0" />
-          Нэг хүсэлтийг зөвшөөрөхөд зар «Түрээслэгдсэн» болж, тухайн зарын бусад хүлээгдэж буй хүсэлт автоматаар татгалзагдана.
+          Нэг хүсэлтийг зөвшөөрөхөд зарлал «Түрээслэгдсэн» болж, тухайн зарлалын бусад хүлээгдэж буй хүсэлт автоматаар татгалзагдана.
         </p>
       </section>
 
@@ -197,7 +197,7 @@ function MyListingsPreview() {
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-2xl font-bold tracking-snug text-text">Миний зарууд</h2>
+        <h2 className="text-2xl font-bold tracking-snug text-text">Миний зарлалууд</h2>
         <Link to="/dashboard?tab=listings" className="flex items-center gap-1.5 text-sm font-semibold text-text-2 hover:text-primary">
           <ArrowRight size={16} /> Бүгдийг харах
         </Link>
@@ -227,10 +227,10 @@ function SentTab({ stats }: { stats?: MyStats }) {
           icon={Send}
           className="rounded-lg border border-dashed border-border-strong bg-surface"
           title={status ? `${requestStatusLabel[status]} хүсэлт алга` : 'Та хүсэлт илгээгээгүй байна'}
-          description="Түрээсийн зарын дэлгэрэнгүй хуудаснаас «Түрээсийн хүсэлт илгээх» товчоор илгээнэ."
+          description="Түрээсийн зарлалын дэлгэрэнгүй хуудаснаас «Түрээсийн хүсэлт илгээх» товчоор илгээнэ."
           action={
             <LinkButton to="/search?listingType=RENT" size="sm">
-              Түрээсийн зар хайх
+              Түрээсийн зарлал хайх
             </LinkButton>
           }
         />
@@ -244,7 +244,7 @@ function SentTab({ stats }: { stats?: MyStats }) {
   );
 }
 
-// ------------------------------------------------------------------ миний зарууд
+// ------------------------------------------------------------------ миний зарлалууд
 
 function ListingsTab({ stats }: { stats?: MyStats }) {
   const { status, page, update } = useListParams<ListingStatus>(LISTING_STATUSES);
@@ -255,9 +255,9 @@ function ListingsTab({ stats }: { stats?: MyStats }) {
   });
   return (
     <div className="flex flex-col gap-6">
-      <Header title="Миний зарууд" subtitle={stats ? `Нийт ${formatNumber(stats.totalViews)} үзэлт` : 'Бүх төлөвийн зарууд, ноорог орно'} />
+      <Header title="Миний зарлалууд" subtitle={stats ? `Нийт ${formatNumber(stats.totalViews)} үзэлт` : 'Бүх төлөвийн зарлалууд, ноорог орно'} />
       <StatusChips statuses={LISTING_STATUSES} labels={listingStatusLabel} counts={stats?.listings} value={status} onChange={(s) => update({ status: s })} />
-      <ListingsBody query={query} empty={status ? `${listingStatusLabel[status]} зар алга` : undefined} onPage={(p) => update({ page: p })} />
+      <ListingsBody query={query} empty={status ? `${listingStatusLabel[status]} зарлал алга` : undefined} onPage={(p) => update({ page: p })} />
     </div>
   );
 }
@@ -278,11 +278,11 @@ function ListingsBody({
       <EmptyState
         icon={FileText}
         className="rounded-lg border border-dashed border-border-strong bg-surface"
-        title={empty ?? 'Танд зар алга'}
-        description="Зараа үнэгүй нийтэлж, ирсэн хүсэлтүүдээ эндээс удирдана."
+        title={empty ?? 'Танд зарлал алга'}
+        description="Зарлалаа үнэгүй нийтэлж, ирсэн хүсэлтүүдээ эндээс удирдана."
         action={
           <LinkButton to="/listings/new" size="sm" icon={Plus}>
-            Зар нийтлэх
+            Зарлал нийтлэх
           </LinkButton>
         }
       />

@@ -54,7 +54,7 @@ import { toSearchString } from '@/lib/searchParams';
 import NotFoundPage from './NotFoundPage';
 
 /**
- * 03 Зарын дэлгэрэнгүй — 🔓 `GET /listings/:id`, 🔓 `GET /users/:ownerId`, 🔓 `GET /users/:ownerId/reviews`,
+ * 03 Зарлалын дэлгэрэнгүй — 🔓 `GET /listings/:id`, 🔓 `GET /users/:ownerId`, 🔓 `GET /users/:ownerId/reviews`,
  * `POST /conversations` `{ listingId }`. `isOwner` бол засах, төлөв солих, устгах товч.
  */
 export default function ListingDetailPage() {
@@ -68,7 +68,7 @@ export default function ListingDetailPage() {
 
   if (!valid || isApiError(error, 'NOT_FOUND')) return <NotFoundPage />;
   if (isError) return <ErrorState error={error} onRetry={() => refetch()} className="flex-1" />;
-  if (isPending) return <PageLoader text="Зарыг ачаалж байна…" />;
+  if (isPending) return <PageLoader text="Зарлалыг ачаалж байна…" />;
   return <Detail listing={data} />;
 }
 
@@ -216,7 +216,7 @@ function Specs({ listing }: { listing: ListingDetail }) {
 
 /**
  * «43 750 ₮/м²/сар — дүүргийн дунджаас 3.4% өндөр». Дундаж, зөрүүг backend өгнө
- * (дүүргийн ижил listingType + propertyType-ийн ACTIVE зарууд).
+ * (дүүргийн ижил listingType + propertyType-ийн ACTIVE зарлалууд).
  */
 function PriceInsight({ listing }: { listing: ListingDetail }) {
   const { has, toggle } = useCompare();
@@ -241,7 +241,7 @@ function PriceInsight({ listing }: { listing: ListingDetail }) {
         </p>
         <p className="mt-0.5 text-[13px] text-text-2">
           {avg !== null
-            ? `${listing.district.name} дүүргийн ${rent ? 'түрээсийн' : 'худалдах'} «${propertyTypeLabel[listing.propertyType]}» зарын дундаж ${formatNumber(avg)} ${sqmUnit(listing.listingType)}. `
+            ? `${listing.district.name} дүүргийн ${rent ? 'түрээсийн' : 'худалдах'} «${propertyTypeLabel[listing.propertyType]}» зарлалын дундаж ${formatNumber(avg)} ${sqmUnit(listing.listingType)}. `
             : ''}
           Нэгж үнэ = {rent ? 'сарын түрээс' : 'үнэ'} ÷ талбай.
         </p>
@@ -332,7 +332,7 @@ function PriceCard({ listing }: { listing: ListingDetail }) {
       )}
       {rent && !canRequest && (
         <p className="rounded-md bg-surface-2 px-3.5 py-3 text-center text-[13px] text-text-2">
-          Энэ зар {listingStatusLabel[listing.status].toLowerCase()} тул хүсэлт хүлээж авахгүй.
+          Энэ зарлал {listingStatusLabel[listing.status].toLowerCase()} тул хүсэлт хүлээж авахгүй.
         </p>
       )}
       {listing.status === 'ACTIVE' && (
@@ -381,7 +381,7 @@ function OwnerPanel({ listing }: { listing: ListingDetail }) {
   return (
     <div className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-6 shadow-card">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-text">Таны зар</p>
+        <p className="text-sm font-semibold text-text">Таны зарлал</p>
         <Badge tone={listingStatusTone[listing.status]}>{listingStatusLabel[listing.status]}</Badge>
       </div>
       <p className="text-[28px] font-bold tracking-display text-text">
@@ -447,7 +447,7 @@ function OwnerCard({ listing }: { listing: ListingDetail }) {
                 {profile.rating.average} · {profile.rating.count} үнэлгээ ·{' '}
               </>
             )}
-            {profile ? `${profile.activeListings} зар` : '…'}
+            {profile ? `${profile.activeListings} зарлал` : '…'}
           </p>
         </div>
       </div>

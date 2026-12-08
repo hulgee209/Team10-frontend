@@ -27,14 +27,14 @@ export const getMapPoints = (
   query: Omit<ListingQuery, 'page' | 'limit' | 'sort'> & Partial<MapBounds> = {},
 ) => apiData<ListingMapPoint[]>(`/listings/map${qs(query)}`);
 
-/** `GET /listings/mine` — миний бүх зар (ноорог орно). */
+/** `GET /listings/mine` — миний бүх зарлал (ноорог орно). */
 export const getMyListings = (params: { status?: ListingStatus; page?: number; limit?: number } = {}) =>
   apiPage<ListingCard>(`/listings/mine${qs(params)}`);
 
 /** 🔓 `GET /listings/:id` — үзсэн тоог backend өөрөө нэмнэ. */
 export const getListing = (id: number) => apiData<ListingDetail>(`/listings/${id}`);
 
-/** 🔓 `GET /listings/compare?ids=` — 2–4 ижил төрлийн зар, view тоолохгүй. */
+/** 🔓 `GET /listings/compare?ids=` — 2–4 ижил төрлийн зарлал, view тоолохгүй. */
 export const compareListings = (ids: number[]) =>
   apiData<CompareResult>(`/listings/compare${qs({ ids })}`);
 

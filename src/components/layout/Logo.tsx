@@ -23,7 +23,7 @@ export function Logo({ tone = 'default' }: { tone?: LogoTone }) {
       </span>
       <span className="flex flex-col">
         <span className={`text-[17px] font-bold leading-tight tracking-snug ${t.title}`}>Үл хөдлөх</span>
-        <span className={`text-[11px] leading-tight ${t.sub}`}>Зар харьцуулалт</span>
+        <span className={`text-[11px] leading-tight ${t.sub}`}>Зарлал харьцуулалт</span>
       </span>
     </Link>
   );

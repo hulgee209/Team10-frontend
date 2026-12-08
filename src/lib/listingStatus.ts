@@ -1,4 +1,4 @@
-// Зарын төлөвийн шилжилт — FRONTEND.md «Edit / manage my listings» хүснэгт
+// Зарлалын төлөвийн шилжилт — FRONTEND.md «Edit / manage my listings» хүснэгт
 // (backend: src/listings/listing-status.ts). Зөвхөн аль товчийг харуулахыг шийднэ;
 // эрхийг backend өөрөө шалгана.
 import type { ListingStatus, ListingType, SettableListingStatus } from '@/api/types';

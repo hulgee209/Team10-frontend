@@ -17,7 +17,7 @@ import { formatArea, formatNumber, formatPrice, listingPrice, sqmUnit } from '@/
 import { toSearchString } from '@/lib/searchParams';
 
 /**
- * 05 Зар харьцуулах — сонгосон id-нууд frontend-ийн store-д (localStorage), өгөгдөл нь
+ * 05 Зарлал харьцуулах — сонгосон id-нууд frontend-ийн store-д (localStorage), өгөгдөл нь
  * 🔓 `GET /listings/compare?ids=`. Нэгж үнэ, дундаж, дунджаас зөрүү, хамгийн ашигтай
  * ₮/м² · үнэ · талбайг backend өгнө; бусад мөрийн (он, барьцаа…) тодруулгыг frontend хийнэ.
  */
@@ -35,7 +35,7 @@ export default function ComparePage() {
     placeholderData: keepPreviousData,
   });
 
-  // Зар хасах үед өмнөх хариуг түр харуулна — зөвхөн одоо сонгосон байгааг нь.
+  // Зарлал хасах үед өмнөх хариуг түр харуулна — зөвхөн одоо сонгосон байгааг нь.
   const loaded = (result.data?.items ?? []).filter((l) => ids.includes(l.id));
   const summary = result.data?.summary;
   const listingType = items[0]?.listingType ?? 'RENT';
@@ -55,11 +55,11 @@ export default function ComparePage() {
         <EmptyState
           className="mt-8 rounded-lg border border-dashed border-border-strong bg-surface"
           icon={Columns3}
-          title={items.length ? 'Дор хаяж 2 зар сонгоно уу' : 'Харьцуулах зар сонгоогүй байна'}
-          description={`Зарын карт дээрх «Харьцуулах»-ыг чагтлан ижил төрлийн ${COMPARE_MIN}–${COMPARE_MAX} зар сонгоно.`}
+          title={items.length ? 'Дор хаяж 2 зарлал сонгоно уу' : 'Харьцуулах зарлал сонгоогүй байна'}
+          description={`Зарлалын карт дээрх «Харьцуулах»-ыг чагтлан ижил төрлийн ${COMPARE_MIN}–${COMPARE_MAX} зарлал сонгоно.`}
           action={
             <LinkButton to={`/search${toSearchString({ listingType })}`} icon={Search} size="sm">
-              Зар хайх
+              Зарлал хайх
             </LinkButton>
           }
         />
@@ -85,7 +85,7 @@ export default function ComparePage() {
           <button
             type="button"
             onClick={async () => {
-              if (await confirm({ title: 'Харьцуулалтыг цэвэрлэх үү?', message: 'Сонгосон бүх зар жагсаалтаас хасагдана.', confirmLabel: 'Цэвэрлэх', danger: true })) {
+              if (await confirm({ title: 'Харьцуулалтыг цэвэрлэх үү?', message: 'Сонгосон бүх зарлал жагсаалтаас хасагдана.', confirmLabel: 'Цэвэрлэх', danger: true })) {
                 compareStore.clear();
               }
             }}
@@ -125,7 +125,7 @@ export default function ComparePage() {
 
       {/* ------------------------------------------------ хүснэгт */}
       <section className={`mt-6 overflow-x-auto rounded-lg border border-border bg-surface ${result.isPlaceholderData ? 'opacity-70' : ''}`}>
-        <div className="min-w-max" role="table" aria-label="Зарын харьцуулалт">
+        <div className="min-w-max" role="table" aria-label="Зарлалын харьцуулалт">
           <div className="grid gap-x-6 px-6 pb-4 pt-4" style={{ gridTemplateColumns: cols }} role="row">
             <span role="columnheader" />
             {items.map((item) => (
@@ -137,7 +137,7 @@ export default function ComparePage() {
                 className="mt-7 flex h-[144px] flex-col items-center justify-center gap-2 rounded-md border border-dashed border-border-strong text-[13px] text-muted hover:border-primary hover:text-primary"
               >
                 <Plus size={20} />
-                Зар нэмэх
+                Зарлал нэмэх
               </Link>
             )}
           </div>
@@ -189,8 +189,8 @@ function Page({ children, actions }: { children: ReactNode; actions?: ReactNode 
     <div className="mx-auto w-full max-w-frame px-4 pb-20 pt-10 sm:px-6 xl:px-page">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[32px] font-bold tracking-display text-text">Зар харьцуулах</h1>
-          <p className="mt-1 text-[15px] text-muted">Ижил төрлийн 2–4 зарыг нэгж талбайн үнээр нь жишнэ</p>
+          <h1 className="text-[32px] font-bold tracking-display text-text">Зарлал харьцуулах</h1>
+          <p className="mt-1 text-[15px] text-muted">Ижил төрлийн 2–4 зарлалыг нэгж талбайн үнээр нь жишнэ</p>
         </div>
         {actions}
       </div>
@@ -200,7 +200,7 @@ function Page({ children, actions }: { children: ReactNode; actions?: ReactNode 
 }
 
 /**
- * 404 — сонгосон зарын аль нэг нь устгагдсан эсвэл нуугдсан (аль нь болохыг backend хэлэхгүй).
+ * 404 — сонгосон зарлалын аль нэг нь устгагдсан эсвэл нуугдсан (аль нь болохыг backend хэлэхгүй).
  * Хэрэглэгч жагсаалтаас хасаад дахин оролдоно.
  */
 function CompareError({ error, items, onRetry }: { error: unknown; items: CompareEntry[]; onRetry: () => void }) {
@@ -210,9 +210,9 @@ function CompareError({ error, items, onRetry }: { error: unknown; items: Compar
       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-danger-50 text-danger">
         <AlertTriangle size={22} />
       </span>
-      <p className="text-lg font-bold text-text">{gone ? 'Сонгосон зарын нэг нь олдсонгүй' : 'Харьцуулалтыг ачаалж чадсангүй'}</p>
+      <p className="text-lg font-bold text-text">{gone ? 'Сонгосон зарлалын нэг нь олдсонгүй' : 'Харьцуулалтыг ачаалж чадсангүй'}</p>
       <p className="text-sm text-muted">
-        {gone ? 'Устгагдсан эсвэл нуугдсан зарыг доороос хасаад дахин оролдоно уу.' : errorMessage(error)}
+        {gone ? 'Устгагдсан эсвэл нуугдсан зарлалыг доороос хасаад дахин оролдоно уу.' : errorMessage(error)}
       </p>
       <ul className="flex w-full flex-col gap-2">
         {items.map((item) => (
@@ -375,7 +375,7 @@ function buildRows(listings: CompareItem[], rent: boolean, summary: CompareResul
     });
   }
 
-  // Тохижилт: аль нэг зарт байгаа бүгдийг мөр болгоно.
+  // Тохижилт: аль нэг зарлалд байгаа бүгдийг мөр болгоно.
   const amenities = new Map<number, string>();
   listings.forEach((l) => l.amenities.forEach((a) => amenities.set(a.id, a.name)));
   [...amenities.entries()]

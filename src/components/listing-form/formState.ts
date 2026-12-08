@@ -1,4 +1,4 @@
-// Зар нийтлэх / засах маягтын төлөв, шалгалт, API-ийн оролт руу хөрвүүлэх.
+// Зарлал нийтлэх / засах маягтын төлөв, шалгалт, API-ийн оролт руу хөрвүүлэх.
 // Шалгалт нь backend-ийн CreateListingDto-гийн хязгаартай ижил (талбар бүрийн мессеж монголоор).
 import type { CreateListingInput, Listing, ListingType, PropertyType, UpdateListingInput } from '@/api/types';
 
@@ -60,7 +60,7 @@ export const EMPTY_FORM: FormValues = {
 
 const str = (n: number | null | undefined) => (n === null || n === undefined ? '' : String(n));
 
-/** Засах үед: backend-ийн зар → маягтын утга. */
+/** Засах үед: backend-ийн зарлал → маягтын утга. */
 export function fromListing(l: Listing): FormValues {
   return {
     listingType: l.listingType,

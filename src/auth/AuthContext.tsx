@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const clearSession = useCallback(() => {
     setToken(null);
     setTokenState(null);
-    // Хэрэглэгчийн өгөгдөл (хадгалсан зар, чат…) өөр хэрэглэгчид харагдахгүйн тулд.
+    // Хэрэглэгчийн өгөгдөл (хадгалсан зарлал, чат…) өөр хэрэглэгчид харагдахгүйн тулд.
     queryClient.removeQueries({ predicate: (q) => !isPublicLookup(q.queryKey) });
   }, [queryClient]);
 

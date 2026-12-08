@@ -29,7 +29,7 @@ import { formatNumber, formatPriceShort } from '@/lib/format';
 type Tab = 'listings' | 'searches';
 
 /**
- * 06 Хадгалсан зар, хайлт — `GET /favorites` (хуудаслалттай), `DELETE /favorites/:listingId`;
+ * 06 Хадгалсан зарлал, хайлт — `GET /favorites` (хуудаслалттай), `DELETE /favorites/:listingId`;
  * `GET /saved-searches`, `DELETE /saved-searches/:id`. «Нээх» нь `filters`-ийг `/search?…` болгоно.
  */
 export default function SavedPage() {
@@ -43,14 +43,14 @@ export default function SavedPage() {
   return (
     <div className="mx-auto w-full max-w-frame px-4 pb-20 pt-10 sm:px-6 xl:px-page">
       <h1 className="text-[32px] font-bold tracking-display text-text">Хадгалсан</h1>
-      <p className="mt-1 text-[15px] text-muted">Таалагдсан зар болон хадгалсан хайлтууд</p>
+      <p className="mt-1 text-[15px] text-muted">Таалагдсан зарлал болон хадгалсан хайлтууд</p>
 
       <Tabs
         className="mt-6"
         value={tab}
         onChange={(t) => setSp(t === 'listings' ? {} : { tab: t })}
         tabs={[
-          { value: 'listings', label: 'Хадгалсан зар', count: favorites.data?.meta.total },
+          { value: 'listings', label: 'Хадгалсан зарлал', count: favorites.data?.meta.total },
           { value: 'searches', label: 'Хадгалсан хайлт', count: searches.data?.length },
         ]}
       />
@@ -72,7 +72,7 @@ export default function SavedPage() {
   );
 }
 
-// ------------------------------------------------------------------ хадгалсан зар
+// ------------------------------------------------------------------ хадгалсан зарлал
 
 function FavoritesPane({ query, onPage }: { query: UseQueryResult<Paged<FavoriteItem>>; onPage: (p: number) => void }) {
   const [type, setType] = useState<ListingType | 'ALL'>('ALL');
@@ -112,9 +112,9 @@ function FavoritesPane({ query, onPage }: { query: UseQueryResult<Paged<Favorite
       ) : !items.length ? (
         <EmptyState
           icon={Heart}
-          title={data.items.length ? 'Энэ төрлийн хадгалсан зар алга' : 'Хадгалсан зар алга'}
-          description="Зар дээрх ♥ товчийг дарж хадгална."
-          action={<LinkButton to="/search" size="sm" icon={Search}>Зар хайх</LinkButton>}
+          title={data.items.length ? 'Энэ төрлийн хадгалсан зарлал алга' : 'Хадгалсан зарлал алга'}
+          description="Зарлал дээрх ♥ товчийг дарж хадгална."
+          action={<LinkButton to="/search" size="sm" icon={Search}>Зарлал хайх</LinkButton>}
         />
       ) : (
         <>
@@ -166,7 +166,7 @@ function SavedSearchCard({ search, photo }: { search: SavedSearch; photo: string
   const { data: districts = [] } = useDistricts();
   const { data: amenities = [] } = useAmenities();
 
-  // Хайлтад тохирох одоогийн зарын тоо (backend-д «шинэ зар»-ын тоо байхгүй).
+  // Хайлтад тохирох одоогийн зарлалын тоо (backend-д «шинэ зарлал»-ын тоо байхгүй).
   const countQuery = { ...search.filters, limit: 1 };
   const { data: count } = useQuery({
     queryKey: qk.listingSearch(countQuery),
@@ -196,7 +196,7 @@ function SavedSearchCard({ search, photo }: { search: SavedSearch; photo: string
         <img src={photo} alt="" loading="lazy" className="h-full w-full object-cover" />
         {count !== undefined && (
           <span className="absolute left-3 top-3 rounded-full bg-surface px-2.5 py-[3px] text-xs font-semibold text-primary">
-            {formatNumber(count)} зар
+            {formatNumber(count)} зарлал
           </span>
         )}
       </div>
@@ -244,6 +244,6 @@ function filterChips(s: SavedSearch, districts: District[], amenities: { id: num
     const a = amenities.find((x) => x.id === id);
     if (a) chips.push(a.name);
   });
-  if (!chips.length) chips.push('Бүх зар');
+  if (!chips.length) chips.push('Бүх зарлал');
   return chips;
 }

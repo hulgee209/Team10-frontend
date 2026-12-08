@@ -73,7 +73,7 @@ export interface UserBrief {
   avatarUrl: string | null;
 }
 
-/** Харилцаж буй хүн (зарын эзэмшигч, түрээслэгч): + утас. */
+/** Харилцаж буй хүн (зарлалын эзэмшигч, түрээслэгч): + утас. */
 export interface UserContact extends UserBrief {
   phone: string | null;
 }
@@ -84,7 +84,7 @@ export interface RatingSummary {
   count: number;
 }
 
-/** `GET /users/:id` — имэйлгүй, үнэлгээ болон идэвхтэй зарын тоотой. */
+/** `GET /users/:id` — имэйлгүй, үнэлгээ болон идэвхтэй зарлалын тоотой. */
 export interface PublicProfile extends UserContact {
   bio: string | null;
   createdAt: string;
@@ -96,7 +96,7 @@ export interface PublicProfile extends UserContact {
 export interface MyStats {
   listings: Record<ListingStatus, number>;
   totalViews: number;
-  /** Миний зарт ирсэн хүсэлтүүд. */
+  /** Миний зарлалд ирсэн хүсэлтүүд. */
   received: Record<RequestStatus, number>;
   /** Миний илгээсэн хүсэлтүүд. */
   sent: Record<RequestStatus, number>;
@@ -268,7 +268,7 @@ export interface Listing {
 export interface ListingDetail extends Listing {
   isOwner: boolean;
   isFavorite: boolean;
-  /** Дүүргийн ижил төрөл (listingType + propertyType)-ийн ACTIVE зарын дундаж ₮/м², байхгүй бол null. */
+  /** Дүүргийн ижил төрөл (listingType + propertyType)-ийн ACTIVE зарлалын дундаж ₮/м², байхгүй бол null. */
   districtAvgPricePerSqm: number | null;
   /** Дүүргийн дунджаас зөрүү, %, 1 оронтой (−12.5 = 12.5 % хямд). */
   diffFromDistrictAvgPct: number | null;
@@ -278,7 +278,7 @@ export interface ListingDetail extends Listing {
 export interface CompareItem extends Listing {
   isOwner: boolean;
   isFavorite: boolean;
-  /** Харьцуулж буй заруудын дундаж ₮/м²-ээс зөрүү, %. */
+  /** Харьцуулж буй зарлалуудын дундаж ₮/м²-ээс зөрүү, %. */
   diffFromAvgPct: number | null;
 }
 
@@ -288,12 +288,12 @@ export interface CompareResult {
   items: CompareItem[];
   summary: {
     avgPricePerSqm: number | null;
-    /** Хамгийн ашигтай зарын id: хамгийн бага ₮/м², хамгийн бага үнэ, хамгийн том талбай. */
+    /** Хамгийн ашигтай зарлалын id: хамгийн бага ₮/м², хамгийн бага үнэ, хамгийн том талбай. */
     best: { pricePerSqm: number | null; price: number | null; area: number | null };
   };
 }
 
-/** 🔓 `GET /stats/districts` — бүх дүүрэг, зар байхгүй бол 0 ба null. */
+/** 🔓 `GET /stats/districts` — бүх дүүрэг, зарлал байхгүй бол 0 ба null. */
 export interface DistrictStats {
   districtId: number;
   districtName: string;
@@ -313,14 +313,14 @@ export interface SearchFilters {
   maxPrice?: number;
   /** Хамгийн багадаа энэ тооны өрөөтэй. */
   rooms?: number;
-  /** Эдгээр бүгдийг агуулсан зар. */
+  /** Эдгээр бүгдийг агуулсан зарлал. */
   amenityIds?: number[];
 }
 
 export interface ListingQuery extends SearchFilters {
   /** Гарчиг, хаяг, тайлбараас хайх (≤ 100 тэмдэгт). */
   q?: string;
-  /** Тухайн эзэмшигчийн идэвхтэй зарууд (нийтийн профайл). */
+  /** Тухайн эзэмшигчийн идэвхтэй зарлалууд (нийтийн профайл). */
   ownerId?: number;
   minArea?: number;
   maxArea?: number;
@@ -391,7 +391,7 @@ export interface CreateSavedSearchInput {
 
 // ------------------------------------------------------------------ rental requests
 
-/** Хүсэлт доторх зарын товч мэдээлэл (`listingBriefSelect` + `coverUrl`). */
+/** Хүсэлт доторх зарлалын товч мэдээлэл (`listingBriefSelect` + `coverUrl`). */
 export interface ListingBrief {
   id: number;
   title: string;

@@ -12,8 +12,8 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Хайх',
     links: [
-      { label: 'Түрээсийн зар', to: '/search?listingType=RENT' },
-      { label: 'Худалдах зар', to: '/search?listingType=SALE' },
+      { label: 'Түрээсийн зарлал', to: '/search?listingType=RENT' },
+      { label: 'Худалдах зарлал', to: '/search?listingType=SALE' },
       { label: 'Газрын зураг', to: '/map' },
       { label: 'Харьцуулах', to: '/compare' },
     ],
@@ -21,8 +21,8 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Эзэмшигчид',
     links: [
-      { label: 'Зар нийтлэх', to: '/listings/new' },
-      { label: 'Миний зарууд', to: '/dashboard?tab=listings' },
+      { label: 'Зарлал нийтлэх', to: '/listings/new' },
+      { label: 'Миний зарлалууд', to: '/dashboard?tab=listings' },
       { label: 'Ирсэн хүсэлт', to: '/dashboard' },
     ],
   },
@@ -44,7 +44,7 @@ export function Footer() {
           <div className="flex flex-col gap-3.5 md:w-[340px]">
             <Logo tone="footer" />
             <p className="text-sm leading-[150%] text-subtle">
-              Улаанбаатар хотын түрээсийн болон худалдах зарыг нэг дороос хайж, нэгж талбайн үнээр нь
+              Улаанбаатар хотын түрээсийн болон худалдах зарлалыг нэг дороос хайж, нэгж талбайн үнээр нь
               шударгаар харьцуулна.
             </p>
           </div>

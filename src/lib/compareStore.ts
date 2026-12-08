@@ -1,5 +1,5 @@
 // Харьцуулах сонголт — backend-д байхгүй тул frontend дээр (docs/screen_endpoint_map.md «Харьцуулалт»).
-// localStorage-д хадгална. Хамгийн ихдээ 4, бүгд ижил төрлийн (RENT / SALE) зар.
+// localStorage-д хадгална. Хамгийн ихдээ 4, бүгд ижил төрлийн (RENT / SALE) зарлал.
 import { useSyncExternalStore } from 'react';
 import type { ListingType } from '@/api/types';
 
@@ -70,6 +70,6 @@ export function useCompareItems(): CompareItem[] {
 }
 
 export const compareAddMessage: Record<Exclude<AddResult, 'added' | 'exists'>, string> = {
-  full: `Дээд тал нь ${COMPARE_MAX} зар харьцуулна.`,
-  type_mismatch: 'Ижил төрлийн зар сонгоно уу (түрээс эсвэл худалдах).',
+  full: `Дээд тал нь ${COMPARE_MAX} зарлал харьцуулна.`,
+  type_mismatch: 'Ижил төрлийн зарлал сонгоно уу (түрээс эсвэл худалдах).',
 };

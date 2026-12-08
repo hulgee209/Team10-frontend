@@ -71,7 +71,7 @@ export default function MapPage() {
         <aside className="absolute bottom-4 left-4 top-6 z-[1000] hidden w-[400px] flex-col rounded-lg bg-surface shadow-raised md:flex md:bottom-auto md:max-h-[calc(100%-48px)] md:left-6">
           <div className="flex items-center justify-between px-4 pb-3 pt-[18px]">
             <h1 className="text-lg font-bold tracking-snug text-text">
-              Энэ бүсэд {points.data ? formatNumber(items.length) : '…'} зар
+              Энэ бүсэд {points.data ? formatNumber(items.length) : '…'} зарлал
               {items.length >= 500 && <span className="ml-1 text-xs font-medium text-muted">(эхний 500)</span>}
             </h1>
             <Link to={`/search${toSearchString(query)}`} className="flex items-center gap-1.5 text-[13px] font-medium text-text-2 hover:text-primary">
@@ -82,7 +82,7 @@ export default function MapPage() {
           <ul className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
             {points.isPending && <li className="py-8 text-center text-sm text-muted">Ачаалж байна…</li>}
             {points.data && !items.length && (
-              <li className="py-8 text-center text-sm text-muted">Энэ бүсэд тохирох зар алга. Газрын зургаа хөдөлгөж үзнэ үү.</li>
+              <li className="py-8 text-center text-sm text-muted">Энэ бүсэд тохирох зарлал алга. Газрын зургаа хөдөлгөж үзнэ үү.</li>
             )}
             {items.map((p) => (
               <PointRow

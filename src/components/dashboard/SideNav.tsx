@@ -15,7 +15,7 @@ export function SideNav({ stats }: { stats?: MyStats }) {
   const items: { key: Key; to: string; label: string; icon: LucideIcon; count?: number; tone?: 'blue' | 'red' }[] = [
     { key: 'received', to: '/dashboard', label: 'Ирсэн хүсэлт', icon: Inbox, count: stats?.received.PENDING, tone: 'blue' },
     { key: 'sent', to: '/dashboard?tab=sent', label: 'Илгээсэн хүсэлт', icon: Send, count: stats?.sent.PENDING, tone: 'red' },
-    { key: 'listings', to: '/dashboard?tab=listings', label: 'Миний зарууд', icon: FileText },
+    { key: 'listings', to: '/dashboard?tab=listings', label: 'Миний зарлалууд', icon: FileText },
     { key: 'chat', to: '/chat', label: 'Мессеж', icon: MessageCircle, count: unreadChats, tone: 'red' },
     { key: 'profile', to: '/profile', label: 'Профайл', icon: User },
   ];
